@@ -1,0 +1,29 @@
+// src/middlewares/adminMiddleware.js
+const jwt = require('jsonwebtoken');
+
+const protectAdmin = (req, res, next) => {
+    let token;
+
+    if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
+        try {
+            token = req.headers.authorization.split(' ')[1];
+            const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+            // Check if the token payload indicates this user is an admin
+            if (decoded.isAdmin !== true) {
+                return res.status(403).json({ success: false, message: 'Access Denied: Admins Only' });
+            }
+
+            req.user = decoded;
+            next();
+        } catch (error) {
+            return res.status(401).json({ success: false, message: 'Not authorized, token failed' });
+        }
+    }
+
+    if (!token) {
+        return res.status(401).json({ success: false, message: 'Not authorized, no token' });
+    }
+};
+
+module.exports = { protectAdmin };

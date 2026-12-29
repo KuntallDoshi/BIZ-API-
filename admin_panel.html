@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Biztreez Sponsor Admin Panel</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f7f6; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 15px; }
+        label { font-weight: bold; font-size: 13px; color: #333; display: block; margin-bottom: 5px; }
+        input, select, button { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 15px; }
+        button { background: #8DC63F; color: white; border: none; font-weight: bold; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        button:hover { background: #7ab32f; }
+        .ad-card { border: 1px solid #eee; background: #fafafa; padding: 15px; margin-bottom: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;}
+        .delete-btn { background: #ff4d4d; width: auto; padding: 8px 15px; font-size: 13px; margin: 0; }
+        .delete-btn:hover { background: #cc0000; }
+        .status { min-height: 1.3em; color: #236400; }
+        .status-error, .media-warning { color: #b42318; }
+        .ad-details { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+        .ad-card { gap: 16px; align-items: flex-start; }
+        .replace-btn { width: auto; padding: 8px 15px; }
+        button:disabled { opacity: .6; cursor: wait; }
+        .field-note { display: block; color: #647067; font-size: 12px; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p><a href="/admin/league/">✦ Manage December league points, captains and sponsors</a></p>
+        <h2>🚀 Upload Dynamic Story & Splash Ads</h2>
+        
+        <p id="panelStatus" class="status" role="status" aria-live="polite"></p>
+        <form id="uploadForm">
+            <div class="form-group">
+                <label>🎯 Select Ad Placement Location</label>
+                <select id="adPlacement" required style="border: 2px solid #8DC63F; font-weight: bold;">
+                    <option value="SPLASH">Main Screen (App Open Splash Ad)</option>
+                    <option value="STORY">Dashboard Reels (Story Mode Ad)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Ad owner</label>
+                <select id="adOwner" required>
+                    <option value="SPONSOR">Sponsor Ad</option>
+                    <option value="BIZTREEZ">Biztreez League Video (Own Ad)</option>
+                </select>
+                <small class="field-note">Biztreez videos are shown as Biztreez in the app and are not assigned to a sponsor member.</small>
+            </div>
+
+            <div class="form-group" id="chapterGroup">
+                <label>1. Select Chapter</label>
+                <select id="chapterSelect" required>
+                    <option value="">-- Loading Chapters... --</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="memberGroup">
+                <label>2. Select Member (Auto-fills details below)</label>
+                <select id="memberSelect" required>
+                    <option value="">-- Waiting for Chapter Selection... --</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="sponsorNameGroup">
+                <label>Sponsor Name</label>
+                <input type="text" id="sponsorName" placeholder="Sponsor Name" required>
+            </div>
+
+            <div class="form-group" id="businessNameGroup">
+                <label>Business Name</label>
+                <input type="text" id="businessName" placeholder="Business Name" required>
+            </div>
+
+            <div class="form-group">
+                <label id="mediaLabel">3. Upload Media (Video max 15s or Image)</label>
+                <input type="file" id="mediaFile" accept="image/*,video/mp4,video/quicktime" required>
+            </div>
+
+            <button type="submit">Upload Ad</button>
+        </form>
+
+        <hr style="margin: 40px 0; border: 0; border-top: 1px solid #ddd;">
+        
+        <h2>Active Ads</h2>
+        <div id="adsList">Loading ads...</div>
+    </div>
+
+    <script src="/admin/ads.js" defer></script>
+</body>
+</html>

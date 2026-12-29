@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Titan's League · Scratch Offers</title>
+  <link rel="stylesheet" href="./scratch-admin.css">
+  <script defer src="./scratch-admin.js"></script>
+</head>
+<body>
+  <header class="top"><a href="/admin/league/">← League Studio</a><span>TITAN'S LEAGUE · REWARD STUDIO</span><a href="/admin/league/#card-history">Card history ↗</a><a href="./demo.html">Scratch demo ↗</a></header>
+  <main>
+    <section class="hero"><img src="/admin/league/titan-league.png" alt="Titan's League – Partner with us. Grow together."><div><p class="eyebrow">SPONSOR REWARDS</p><h1>One sponsor.<br><em>One unforgettable offer.</em></h1><p>When a sponsor approves business of ₹501 or more from a normal member, the member can receive a random offer from another sponsor. The business recipient's own offer is excluded.</p></div></section>
+    <section id="unlock" class="panel unlock"><div><h2>Unlock offer management</h2><p>Use the League Studio admin key. A member login token is not required for this web page.</p></div><form id="unlockForm"><label for="key" class="sr">Admin key</label><input id="key" type="password" placeholder="League admin key" autocomplete="off" required><button type="submit" class="primary">Open rewards ↗</button></form></section>
+    <div id="workspace" hidden>
+      <div id="message" role="status" aria-live="polite"></div>
+      <div class="intro"><div><p class="eyebrow">CREATE & MANAGE</p><h2>Sponsor scratch offers</h2><p>Only linked Platinum, Gold, and Silver sponsors appear in the chapter dropdown.</p></div><button id="lock" type="button" class="secondary">Lock page</button></div>
+      <div class="layout"><form id="offerForm" class="panel form-panel"><h3 id="formTitle">Create an offer</h3><label>Chapter<select id="chapter" required><option value="">Loading chapters…</option></select></label><label>Sponsor member<select id="sponsor" required disabled><option value="">Choose a chapter first</option></select></label><label>Offer title<input id="title" maxlength="160" minlength="3" placeholder="e.g. 20% off your next service" required></label><label>Offer text (for cards without an image)<textarea id="description" maxlength="1200" rows="5" placeholder="1. Enter the first step&#10;2. Enter the next step"></textarea></label><label class="wide">Offer image<input id="offerImage" type="file" accept="image/jpeg,image/png"><small id="offerImageHint">JPG or PNG, up to 3 MB.</small></label><label class="wide" id="removeImageRow" hidden><input type="checkbox" id="removeImage"> Remove the current image and use offer text</label><label class="toggle"><input id="active" type="checkbox" checked><span>Offer active</span></label><div class="actions"><button id="save" type="submit" class="primary">Create offer ↗</button><button id="cancel" type="button" class="secondary" hidden>Cancel edit</button></div><p class="form-note">One current offer per sponsor. To change it, edit the existing offer.</p></form><aside class="panel process"><span class="spark">✦</span><h3>How the card reaches a member</h3><ol><li>A normal member gives at least ₹501 of business to a sponsor.</li><li>That sponsor approves the business.</li><li>The member receives a random card from another active sponsor, and that offer sponsor receives a notification.</li><li>The member scratches and claims it during the league window.</li></ol><a href="./demo.html" class="demo-link">Try the animated demo →</a></aside></div>
+      <section class="offers-section"><div class="intro"><div><p class="eyebrow">CURRENT OFFERS</p><h2>Offer collection</h2></div><span id="count" class="count">0 offers</span></div><div id="offers" class="offer-list"></div></section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062d2a">
+  <title>Titan's League · Studio</title>
+  <link rel="stylesheet" href="./league.css">
+  <script defer src="./league.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/admin/league/"><span class="brand-mark">✦</span><span>Titan's League <small>LEAGUE STUDIO</small></span></a>
+    <div class="top-actions"><span class="edition">DECEMBER 2026 EDITION</span><button id="lockButton" class="ghost" type="button">Lock studio</button></div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div><img class="titan-logo" src="./titan-league.png" alt="Titan's League — Partner with us. Grow together."><p class="eyebrow">THE NEXT LEAGUE STARTS 01 DECEMBER</p><h1>Make every connection <em>count.</em></h1><p class="hero-copy">Manage the point structure and the people who amplify it. Changes are saved in the API database and used for new approved activity.</p></div>
+      <div class="hero-badge"><span>01</span><small>DEC<br>2026</small></div>
+    </section>
+
+    <section id="unlockPanel" class="unlock card">
+      <div class="unlock-icon">✦</div><div><h2>Unlock league management</h2><p>Enter the league admin key configured on the API server.</p></div>
+      <form id="unlockForm"><label class="sr-only" for="adminKey">League admin key</label><input id="adminKey" type="password" autocomplete="off" placeholder="League admin key" required><button class="primary" type="submit">Open studio <span>↗</span></button></form>
+    </section>
+
+    <div id="studio" hidden>
+      <nav class="section-nav" role="tablist" aria-label="League sections"><button type="button" role="tab" id="tab-points" aria-controls="points" aria-selected="true" data-tab="points">01 &nbsp; Point structure</button><button type="button" role="tab" id="tab-people" aria-controls="people" aria-selected="false" data-tab="people">02 &nbsp; Captains & sponsors</button><button type="button" role="tab" id="tab-scratch" aria-controls="scratch" aria-selected="false" data-tab="scratch">03 &nbsp; Scratch cards</button><button type="button" role="tab" id="tab-history" aria-controls="card-history" aria-selected="false" data-tab="card-history">Card history</button></nav>
+      <div id="message" role="status" aria-live="polite"></div>
+      <section id="points" class="section" role="tabpanel" aria-labelledby="tab-points">
+        <div class="section-heading"><div><p class="eyebrow">01 / THE RULEBOOK</p><h2>Point structure</h2><p>Set the league dates and the points for each business amount.</p></div><span class="section-symbol">✳</span></div>
+        <form id="rulesForm" class="card form-card">
+          <div class="form-block"><div class="block-heading"><span class="index">01</span><div><h3>League window</h3><p>Points and scratch cards activate at midnight on the start date and stop at midnight after the end date (India time).</p></div></div><div class="field-grid two"><label>Start date<input id="startDate" type="date" required></label><label>End date<input id="endDate" type="date" required></label></div></div>
+          <div class="form-block"><div class="block-heading"><span class="index">02</span><div><h3>Core O2O points</h3><p>Approved O2O scores are fixed. A listed sponsor on either side takes priority.</p></div></div><div class="o2o-rules"><div class="fixed-point"><span>Same team</span><strong>50 points</strong></div><div class="fixed-point"><span>Cross team</span><strong>100 points</strong></div><div class="fixed-point"><span>Sponsor involved</span><strong>200 points</strong></div></div><p class="hint">If either member has no team, the O2O scores 50 unless a sponsor is involved.</p></div>
+          <div class="form-block"><div class="block-heading"><span class="index">03</span><div><h3>Business & converted referrals</h3><p>Inclusive amount bands. The final band has no maximum.</p></div></div><div id="bands" class="bands"></div><button id="addBand" class="text-button" type="button">+ Add amount band</button></div>
+          <div class="form-footer"><p>Only future approvals change. Previously saved points are retained.</p><button class="primary" type="submit">Save point structure <span>↗</span></button></div>
+        </form>
+        <div class="section-heading"><div><p class="eyebrow">TEAMS</p><h2>Build league teams</h2><p>Give each team a name, a linked league captain, and members. Each member can belong to one team.</p></div></div>
+        <div class="people-layout"><form id="teamForm" class="card form-card"><div class="block-heading"><span class="index">+</span><div><h3 id="teamFormTitle">Create a team</h3><p>The captain is included automatically.</p></div></div><div class="field-grid"><label>Team name<input id="teamName" maxlength="120" required placeholder="Team Titans"></label><label>Captain<select id="teamCaptain" required><option value="">Choose a linked captain</option></select></label><label class="team-search-label">Search all active members<input id="teamSearch" type="search" autocomplete="off" placeholder="Search name, chapter or business"></label></div><p id="teamCandidateCount" class="hint" aria-live="polite">Loading all members…</p><div id="teamCandidates" class="team-candidates" aria-label="All active members"></div><div class="team-table-heading"><strong>Selected team members</strong><span id="teamSelectedCount">0 members</span></div><div id="teamSelected" class="team-selected" aria-live="polite"></div><div class="form-actions"><button class="primary" type="submit" id="saveTeam">Create team ↗</button><button class="ghost dark" type="button" id="cancelTeamEdit" hidden>Cancel edit</button></div></form><aside class="note card"><span class="note-spark">✦</span><h3>O2O scoring</h3><p>Same team: 50 points. Different teams: 100 points. If either member is a listed Platinum, Gold, or Silver sponsor: 200 points.</p><p>Team changes affect newly approved O2O entries. Saved scores stay as they are.</p></aside></div><div class="team-table-heading saved-heading"><strong>Saved teams</strong><span id="teamCount">0 teams</span></div><div id="teams" class="roster" aria-live="polite"></div>
+        <div class="section-heading saved-heading"><div><p class="eyebrow">TEAM MANAGEMENT</p><h3>Merge teams</h3><p>Keep one team, move every member from another team, and retire the source team.</p></div></div>
+        <form id="teamMergeForm" class="card form-card team-merge-form">
+          <div class="field-grid two team-merge-grid">
+            <label>Destination team <small class="hint">This team and captain stay active.</small><select id="mergeDestination" required><option value="">Choose destination team</option></select></label>
+            <label>Source team <small class="hint">Its members move and its captain becomes a member.</small><select id="mergeSource" required><option value="">Choose source team</option></select></label>
+          </div>
+          <p id="mergeSummary" class="merge-summary" role="status">Choose two different active teams.</p>
+          <div class="form-footer"><p>Approved points stay unchanged. Future O2O scoring uses the destination team.</p><button id="mergeTeamsButton" class="primary" type="submit" disabled>Merge and retire source</button></div>
+        </form>
+      </section>
+      <section id="people" class="section" role="tabpanel" aria-labelledby="tab-people" hidden>
+        <div class="section-heading"><div><p class="eyebrow">02 / THE PEOPLE</p><h2>Captains & sponsors</h2><p>Choose a chapter, then link a real member. Unlinked supplied names stay visible until you select the right member.</p></div><span class="section-symbol">♛</span></div>
+        <div class="people-layout"><form id="rosterForm" class="card form-card"><div class="block-heading"><span class="index">+</span><div><h3 id="rosterFormTitle">Add a person</h3><p>Save a member's regular multiplier and optional one-day boost.</p></div></div><div class="field-grid"><label>Role<select id="role" required><option value="Captain">Group captain</option><option value="Platinum">Platinum sponsor</option><option value="Gold">Gold sponsor</option><option value="Silver">Silver sponsor</option></select></label><label>Chapter<select id="chapter" required><option value="">Loading chapters…</option></select></label><label>Member<select id="member" required disabled><option value="">Choose a chapter first</option></select></label><label>Regular multiplier<input id="baseMultiplier" type="number" step="0.01" required></label><label>One-day boost date <span class="hint">optional</span><input id="boostDate" type="date"></label><label>Boost multiplier <span class="hint">optional</span><input id="boostMultiplier" type="number" step="0.01"></label></div><p id="multiplierHint" class="multiplier-hint"></p><div class="form-actions"><button class="primary" type="submit" id="savePerson">Add to league <span>↗</span></button><button class="ghost dark" id="cancelEdit" type="button" hidden>Cancel edit</button></div></form><aside class="note card"><span class="note-spark">✦</span><h3>Multiplier guide</h3><p>Business given to a listed captain or sponsor uses that recipient's multiplier. The giver earns the final points.</p><div class="range-list"><span>Captain <b>1.25–2×</b></span><span>Silver <b>1.5–2×</b></span><span>Gold <b>2–3×</b></span><span>Platinum <b>3–5×</b></span></div><p class="tiny">Set a boost date and higher value to use it for entries made that day. The regular value applies on other days. Unlinked names cannot affect scoring.</p></aside></div>
+        <div id="roster" class="roster" aria-live="polite"></div>
+        <div class="section-heading saved-heading"><div><p class="eyebrow">ONE DAY MULTIPLIER</p><h3>Captain day</h3><p>Choose current and former team captains for a 2× business and reference multiplier on one date.</p></div></div>
+        <form id="captainDayForm" class="card form-card">
+          <div class="field-grid two"><label>Captain day (IST)<input id="captainDayDate" type="date" required></label><div class="history-actions"><button id="selectCaptainDay" class="ghost" type="button">Select all</button><button id="clearCaptainDay" class="ghost" type="button">Clear selection</button></div></div>
+          <p id="captainDayStatus" class="hint" role="status">Loading captains…</p>
+          <div id="captainDayMembers" class="team-candidates"></div>
+          <div class="form-footer"><p>The giver earns the recipient's 2× multiplier for entries made on this date. Existing scores stay unchanged.</p><button class="primary" id="saveCaptainDay" type="submit">Save captain day ↗</button></div>
+        </form>
+      </section>
+      <section id="scratch" class="section" role="tabpanel" aria-labelledby="tab-scratch" hidden>
+        <div class="section-heading"><div><p class="eyebrow">03 / SPONSOR REWARDS</p><h2>Scratch cards</h2><p>Create one offer per sponsor. Approved business of ₹501 or more can earn the giver a scratch card.</p></div><span class="section-symbol">✦</span></div>
+        <div class="people-layout"><form id="offerForm" class="card form-card"><div class="block-heading"><span class="index">+</span><div><h3 id="offerFormTitle">Create a sponsor offer</h3><p>Choose a chapter and a linked sponsor.</p></div></div><div class="field-grid"><label>Chapter<select id="offerChapter" required><option value="">Loading chapters…</option></select></label><label>Sponsor<select id="offerSponsor" required disabled><option value="">Choose a chapter first</option></select></label><label>Offer title<input id="offerTitle" maxlength="160" placeholder="20% off your next service" required></label><label class="wide">Offer text (for cards without an image)<textarea id="offerDescription" maxlength="1200" rows="5" placeholder="1. Enter the first step&#10;2. Enter the next step"></textarea></label><label class="wide">Offer image<input id="offerImage" type="file" accept="image/jpeg,image/png"><small id="offerImageHint">JPG or PNG, up to 3 MB.</small></label><label class="wide" id="removeImageRow" hidden><input type="checkbox" id="removeImage"> Remove the current image and use offer text</label></div><label class="check-row"><input id="offerActive" type="checkbox" checked> Offer active</label><div class="form-actions"><button id="saveOffer" class="primary" type="submit">Create offer <span>↗</span></button><button id="cancelOfferEdit" class="ghost dark" type="button" hidden>Cancel edit</button></div></form><aside class="note card"><span class="note-spark">✦</span><h3>How rewards work</h3><p>When a member approves eligible business, the giver gets an offer from an eligible sponsor other than the giver or receiver. Unseen sponsors are picked at random first. After that, the least recently received eligible sponsor is picked.</p><p>The card belongs to the selected offer sponsor. The member can claim it during the league, then use it on a later business entry to that offer sponsor.</p><a class="preview-link" href="/admin/scratch-cards/demo.html">Open scratch preview ↗</a></aside></div>
+        <div class="offer-heading"><h3>Saved offers</h3><span id="offerCount">0 offers</span></div><div id="offers" class="offer-list" aria-live="polite"></div>
+      </section>
+      <section id="card-history" class="section" role="tabpanel" aria-labelledby="tab-history" hidden>
+        <div class="section-heading"><h2>Scratch card history</h2><div class="history-actions"><button type="button" class="ghost" id="refreshHistory">Refresh</button><button type="button" class="primary" id="exportHistory">Export to Excel</button></div></div>
+        <form id="historyFilters" class="history-filters card">
+          <div class="history-filter-grid">
+            <label>Card status<select id="historyStatus"><option value="all">All cards</option><option value="claimed">Claimed</option><option value="used">Used</option><option value="claimed_or_used">Claimed or used (includes expired claims)</option><option value="scratched">Scratched</option><option value="claimed_or_scratched">Claimed or scratched</option><option value="unscratched">Unscratched</option><option value="expired">Expired</option></select></label>
+            <label>Recipient member<input id="historyMember" type="search" maxlength="120" placeholder="Name or member ID"></label>
+            <label>Offer sponsor<input id="historySponsor" type="search" maxlength="120" placeholder="Sponsor name or member ID"></label>
+            <label>Issued from<input id="historyFrom" type="date"></label>
+            <label>Issued to<input id="historyTo" type="date"></label>
+          </div>
+          <div class="history-filter-actions"><button class="primary" type="submit">Apply filters</button><button class="ghost dark" type="reset" id="resetHistoryFilters">Clear filters</button><span>Filters apply to the table and the full Excel export.</span></div>
+        </form>
+        <p id="historyCounts" role="status"></p>
+        <div class="team-table-wrap"><table class="team-members-table">
+          <thead><tr><th>Issued (IST)</th><th>Card recipient</th><th>Business received by</th><th>Offer supplied by</th><th>Offer</th><th>Status</th><th>Claimed (IST)</th></tr></thead>
+          <tbody id="historyRows"></tbody>
+        </table></div>
+        <button type="button" class="text-button" id="moreHistory" hidden>Show older cards</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

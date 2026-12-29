@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+Uploads/
+src/uploads/
+App_Data/
+*.log
+*.zip
+*.p12
+*.p8
+*.pem
+*.key
+.DS_Store
+.vscode/
+/src/controllers/mobile/test-password.js
